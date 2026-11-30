@@ -1,7 +1,7 @@
 <?php
 session_start();
-require 'Mahasiswa.php';
-require 'DataMahasiswa.php';
+require_once __DIR__ . '/mahasiswa.php';
+require_once __DIR__ . '/datamahasiswa.php';
 $repo = new DataMahasiswa($_SESSION['mahasiswa'] ?? []);
 $_SESSION['token'] ??= bin2hex(random_bytes(32));
 function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
